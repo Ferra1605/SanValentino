@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6eb;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        img {
+            width: 250px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        #buttons {
+            position: relative;
+            width: 300px;
+            height: 120px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 2;
+}
+
+        #noBtn {
+            background-color: #ccc;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <img id="gif" src="minion-minion-loves.gif" alt="gif">
+
+    <h2 id="text">Will you be my valentine?</h2>
+
+    <div id="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const text = document.getElementById("text");
+        const gif = document.getElementById("gif");
+
+        let scale = 1;
+        let answeredYes = false;
+        let noClicks = 0;
+
+        const desperateTexts = [
+            "Are you sure?",
+            "Really sure?",
+            "Please reconsider...",
+            "Don't do this 😢",
+            "I'm begging you 🥺",
+            "PLEASE 😭",
+            "STOP 💔",
+            "JUST SAY YES 😩"
+        ];
+
+        noBtn.addEventListener("click", () => {
+            if (answeredYes) return;
+
+            noClicks++;
+            scale += 0.3;
+            yesBtn.style.transform = `scale(${scale})`;
+
+            if (noClicks < desperateTexts.length) {
+                noBtn.innerText = desperateTexts[noClicks];
+            }
+        });
+
+        noBtn.addEventListener("mouseover", () => {
+            if (answeredYes || noClicks < 5) return;
+
+            const maxX = 260;
+            const maxY = 80;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        yesBtn.addEventListener("click", () => {
+            if (answeredYes) return;
+
+            answeredYes = true;
+            text.innerText = "Yaaay! 💞💞🦥";
+            gif.src = "fireworks-exploding-heart.gif";
+            noBtn.style.display = "none";
+            yesBtn.style.transform = "scale(1)";
+        });
+    </script>
+
+</body>
+</html>
